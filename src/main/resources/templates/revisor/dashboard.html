@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{index :: head}"></head>
+
+<body class="d-flex flex-column min-vh-100">
+    <nav th:replace="~{index :: navbar}"></nav>
+
+    <main class="container flex-grow-1 py-4">
+
+
+        <div class="row justify-content-center mt-3">
+            <div class="col-5">
+                <div th:if="${resultMessage}" class="alert alert-success fw-bold text-center">
+                    <p th:text="${resultMessage}"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12 my-5 text-center">
+                <h1><i class="fa-solid fa-clipboard-check me-2" aria-hidden="true"></i>Dashboard Revisor</h1>
+            </div>
+
+            <div class="col-12 mb-5 text-center">
+                <h2 th:text="${title}">Articoli da revisionare</h2>
+            </div>
+
+            <div class="col-12">
+                <table class="table table-responsive-lg">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Titolo</th>
+                            <th>Sottotitolo</th>
+                            <th>Categoria</th>
+                            <th>#Azioni</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="article : ${articles}">
+                            <td th:text="${article.id}"></td>
+                            <td th:text="${article.title}"></td>
+                            <td th:text="${article.subtitle}"></td>
+                            <td th:if="${article.category != null}" th:text="${article.category.name}"></td>
+                            <td th:if="${article.category == null}">
+                                Nessuna categoria
+                            </td>
+                            <td>
+                                <a th:href="@{/articles/revisor/detail/{id}(id=${article.id})}"
+                                    class="btn btn-primary m-2">
+                                    Leggi
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer th:replace="~{index :: footer}"></footer>
+    <script th:replace="~{index :: bootstrapScript}"></script>
+</body>
+
+</html>

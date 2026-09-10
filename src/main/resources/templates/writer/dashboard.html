@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{index :: head}"></head>
+
+<body class="d-flex flex-column min-vh-100">
+    <nav th:replace="~{index :: navbar}"></nav>
+
+    <main class="container flex-grow-1 my-5">
+        <div th:if="${successMessage}" class="alert alert-success text-center" th:text="${successMessage}">
+        </div>
+
+        <h1 class="text-center mb-4" th:text="${title}">
+            I tuoi articoli
+        </h1>
+
+        <p th:if="${#lists.isEmpty(articles)}" class="text-center">
+            Non hai ancora scritto articoli.
+        </p>
+
+        <div th:unless="${#lists.isEmpty(articles)}" class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Titolo</th>
+                        <th>Categoria</th>
+                        <th>Stato</th>
+                        <th>Azioni</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="article : ${articles}">
+                        <td th:text="${article.id}"></td>
+                        <td th:text="${article.title}"></td>
+
+                        <td th:if="${article.category != null}" th:text="${article.category.name}"></td>
+                        <td th:unless="${article.category != null}">
+                            Nessuna categoria
+                        </td>
+
+                        <td>
+                            <span th:if="${article.isAccepted == null}" class="badge text-bg-warning">
+                                Da revisionare
+                            </span>
+
+                            <span th:if="${article.isAccepted == true}" class="badge text-bg-success">
+                                Pubblicato
+                            </span>
+
+                            <span th:if="${article.isAccepted == false}" class="badge text-bg-danger">
+                                Rifiutato
+                            </span>
+                        </td>
+
+                        <td class="text-nowrap">
+                            <a th:href="@{/articles/writer/detail/{id}(id=${article.id})}"
+                                class="btn btn-primary btn-sm">
+                                Leggi
+                            </a>
+
+                            <a th:href="@{/articles/edit/{id}(id=${article.id})}" class="btn btn-warning btn-sm">
+                                Modifica
+                            </a>
+
+                            <form th:action="@{/articles/delete/{id}(id=${article.id})}" method="post" class="d-inline"
+                                onsubmit="return confirm('Vuoi cancellare questo articolo?')">
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Cancella
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer th:replace="~{index :: footer}"></footer>
+    <script th:replace="~{index :: bootstrapScript}"></script>
+</body>
+
+</html>
+```

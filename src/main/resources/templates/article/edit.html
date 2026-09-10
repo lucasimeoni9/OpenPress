@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{index :: head}">
+    <title th:text="${title}">Modifica articolo</title>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <nav th:replace="~{index :: navbar}"></nav>
+
+    <main class="container flex-grow-1">
+        <div class="row justify-content-center">
+            <div class="col-md-8 my-5">
+                <h1 class="text-center mb-4" th:text="${title}">
+                    Modifica articolo
+                </h1>
+
+                <form th:action="@{/articles/update/{id}(id=${article.id})}" method="post" th:object="${article}"
+                    enctype="multipart/form-data">
+
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Titolo</label>
+                        <input id="title" type="text" class="form-control" th:field="*{title}">
+                        <p th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="text-danger"></p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="subtitle" class="form-label">Sottotitolo</label>
+                        <input id="subtitle" type="text" class="form-control" th:field="*{subtitle}">
+                        <p th:if="${#fields.hasErrors('subtitle')}" th:errors="*{subtitle}" class="text-danger"></p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="body" class="form-label">Corpo dell'articolo</label>
+                        <textarea id="body" rows="6" class="form-control" th:field="*{body}"></textarea>
+                        <p th:if="${#fields.hasErrors('body')}" th:errors="*{body}" class="text-danger"></p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="publishDate" class="form-label">
+                            Data di pubblicazione
+                        </label>
+                        <input id="publishDate" type="date" name="publishDate" class="form-control"
+                            th:value="${article.publishDate != null ? article.publishDate.toString() : ''}">
+                        <p th:if="${#fields.hasErrors('publishDate')}" th:errors="*{publishDate}" class="text-danger">
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="category" class="form-label">Categoria</label>
+                        <select id="category" class="form-select" th:field="*{category}">
+                            <option value="">Seleziona una categoria</option>
+                            <option th:each="category : ${categories}" th:value="${category.id}"
+                                th:text="${category.name}">
+                            </option>
+                        </select>
+                        <p th:if="${#fields.hasErrors('category')}" th:errors="*{category}" class="text-danger"></p>
+                    </div>
+
+                    <div th:if="${article.image != null}" class="mb-3">
+                        <p class="form-label">Immagine attuale</p>
+                        <img th:src="${article.image.path}" th:alt="${article.title}" class="img-fluid rounded"
+                            style="max-height: 300px; object-fit: cover;">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="image" class="form-label">
+                            Nuova immagine facoltativa
+                        </label>
+                        <input id="image" type="file" name="file" class="form-control">
+                        <div class="form-text">
+                            Lascia il campo vuoto per conservare l'immagine attuale.
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">
+                        Modifica articolo
+                    </button>
+
+                    <a th:href="@{/writer/dashboard}" class="btn btn-outline-secondary">
+                        Annulla
+                    </a>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer th:replace="~{index :: footer}"></footer>
+    <script th:replace="~{index :: bootstrapScript}"></script>
+</body>
+
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{index :: head}"></head>
+
+<body>
+
+    <nav th:replace="~{index :: navbar}"></nav>
+
+    <main class="container py-5">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-6 col-lg-5 content-panel">
+
+                <h1 class="text-center mb-4">
+                    Registrazione
+                </h1>
+
+                <form method="post" th:action="@{/register/save}" th:object="${user}">
+
+                    <div class="mb-3">
+
+                        <label for="firstName" class="form-label">
+                            Nome
+                        </label>
+
+                        <input id="firstName" type="text" class="form-control" th:field="*{firstName}">
+
+                        <div class="text-danger" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}">
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="lastName" class="form-label">
+                            Cognome
+                        </label>
+
+                        <input id="lastName" type="text" class="form-control" th:field="*{lastName}">
+
+                        <div class="text-danger" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}">
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="email" class="form-label">
+                            Email
+                        </label>
+
+                        <input id="email" type="email" class="form-control" th:field="*{email}">
+
+                        <div class="text-danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="password" class="form-label">
+                            Password
+                        </label>
+
+                        <input id="password" type="password" class="form-control" th:field="*{password}">
+
+                        <div class="text-danger" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Registrati
+                    </button>
+
+                </form>
+
+                <div class="alert alert-success mt-2" th:if="${param.success}">
+
+                    Registrazione avvenuta correttamente!
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer th:replace="~{index :: footer}"></footer>
+
+    <script th:replace="~{index :: bootstrapScript}"></script>
+
+</body>
+
+</html>

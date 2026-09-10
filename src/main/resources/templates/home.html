@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{index :: head}"></head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <nav th:replace="~{index :: navbar}"></nav>
+
+    <main class="container py-5 flex-grow-1">
+
+        <div class="text-center">
+
+            <p class="text-uppercase fw-bold small mb-2" style="color: var(--accent-dark); letter-spacing: .12em;">
+                Il tuo spazio per le storie
+            </p>
+            <h1 class="display-4 fw-bold">
+                The Aulab Chronicle
+            </h1>
+
+            <p class="lead">
+                Benvenuto nella piattaforma
+            </p>
+
+            <div class="row justify-content-center">
+                <div class="col-5">
+                    <div th:if="${successMessage}" class="alert alert-success fw-bold" role="alert"
+                        th:text="${successMessage}">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-5">
+                    <div th:if="${errorMessage}" class="alert alert-danger">
+                        <p th:text="${errorMessage}"></p>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row justify-content-center " th:unless="${articles.size() > 0}">
+                <div class="col-10 my-5">
+                    <h1 class="text-center">NESSUN ARTICOLO PRESENTE</h1>
+                </div>
+            </div>
+
+            <section>
+                <div class="container" th:if="${articles.size() > 0}">
+                    <div class="row justify-content-center">
+                        <div class="col-10 mb-5">
+                            <h1 class="text-center">Gli ultimi articoli</h1>
+                        </div>
+                    </div>
+                    <div class="row justify-content-center mb-2">
+                        <div th:each="article:${articles}" class="col-12 col-md-4 d-flex justify-content-center mb-3">
+                            <div class="card mb-3 h-100" style="width: 18rem;">
+                                <img th:if="${article.image != null}" th:src="${article.image.path}"
+                                    class="card-img-top" alt="...">
+                                <img th:unless="${article.image != null}" th:src="@{/images/default.jpg}"
+                                    class="card-img-top" alt="...">
+
+                                <div class="card-body">
+                                    <h5 class="card-title" th:text="${article.title}"></h5>
+                                    <p class="card-text" th:text="${article.subtitle}"></p>
+                                    <a class="text-muted" th:href="@{/search/{id}(id=${article.user.id})}">
+                                        <p th:text="${article.user.username}">User</p>
+                                    </a>
+
+                                    <a th:href="@{/articles/detail/{id}(id=${article.id})}"
+                                        class="btn btn-dark">Leggi</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer th:replace="~{index :: footer}"></footer>
+
+    <script th:replace="~{index :: bootstrapScript}"></script>
+
+</body>
+
+</html>

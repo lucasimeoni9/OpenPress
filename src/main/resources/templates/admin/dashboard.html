@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{index :: head}"></head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <nav th:replace="~{index :: navbar}"></nav>
+
+    <main class="container flex-grow-1 py-4">
+
+        <div class="row justify-content-center mt-3">
+            <div class="col-5">
+                <div th:if="${successMessage}" class="alert alert-success fw-bold mb-0 text-center" role="alert"
+                    th:text="${successMessage}">
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center mt-3">
+            <div class="col-5">
+                <div th:if="${errorMessage}" class="alert alert-danger fw-bold mb-0 text-center" role="alert"
+                    th:text="${errorMessage}">
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12 mb-5 text-center">
+                <h1><i class="fa-solid fa-gauge-high me-2" aria-hidden="true"></i>Dashboard Admin</h1>
+            </div>
+
+            <div class="col-12 mb-4 text-center">
+                <h2 th:text="${title}">Richieste ricevute</h2>
+            </div>
+
+            <div class="col-12">
+                <table class="table table-responsive-lg">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Utente</th>
+                            <th>Per il ruolo</th>
+                            <th>#Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="request : ${requests}">
+                            <td th:text="${request.id}"></td>
+                            <td th:text="${request.user.username}"></td>
+                            <td th:text="${request.role.name}"></td>
+                            <td>
+                                <a th:href="@{/operations/career/request/detail/{id}(id=${request.id})}"
+                                    class="btn btn-primary m-2">
+                                    Dettagli
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="col-12 my-5 d-flex justify-content-center align-items-center">
+                <h2>Tutte le categorie</h2>
+                <a th:href="@{/categories/create}" class="btn btn-primary m-2">
+                    Nuova
+                </a>
+            </div>
+
+            <div class="col-12">
+                <table class="table table-responsive-lg">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Nome</th>
+                            <th class="text-end">#Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="category : ${categories}">
+                            <td th:text="${category.id}"></td>
+                            <td th:text="${category.name}"></td>
+                            <td class="text-end">
+                                <a th:href="@{/categories/edit/{id}(id=${category.id})}" class="btn btn-warning m-2">
+                                    Modifica
+                                </a>
+
+                                <form th:action="@{/categories/delete/{id}(id=${category.id})}" method="post"
+                                    class="d-inline">
+                                    <button type="submit" class="btn btn-danger m-2">
+                                        Elimina
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer th:replace="~{index :: footer}"></footer>
+    <script th:replace="~{index :: bootstrapScript}"></script>
+</body>
+
+</html>

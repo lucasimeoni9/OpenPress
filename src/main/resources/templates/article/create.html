@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{index :: head}">
+    <title th:text="${title}">Crea un articolo</title>
+</head>
+
+<body>
+
+    <div th:replace="~{index :: navbar}"></div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 my-5 content-panel">
+
+                <h1 class="text-center mb-4" th:text="${title}">
+                    <i class="fa-solid fa-pen-to-square me-2" aria-hidden="true"></i>Crea un articolo
+                </h1>
+
+                <form th:action="@{/articles/save}" method="POST" th:object="${article}" enctype="multipart/form-data">
+
+                    <div class="mb-3">
+                        <label for="title" class="form-label">
+                            Titolo
+                        </label>
+
+                        <input id="title" type="text" class="form-control" th:field="*{title}">
+
+                        <p th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="text-danger">
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="subtitle" class="form-label">
+                            Sottotitolo
+                        </label>
+
+                        <input id="subtitle" type="text" class="form-control" th:field="*{subtitle}">
+
+                        <p th:if="${#fields.hasErrors('subtitle')}" th:errors="*{subtitle}" class="text-danger">
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="body" class="form-label">
+                            Corpo dell'articolo
+                        </label>
+
+                        <textarea id="body" class="form-control" rows="6" th:field="*{body}">
+                        </textarea>
+
+                        <p th:if="${#fields.hasErrors('body')}" th:errors="*{body}" class="text-danger">
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="publishDate" class="form-label">
+                            Data di pubblicazione
+                        </label>
+
+                        <input id="publishDate" type="date" class="form-control" th:field="*{publishDate}">
+
+                        <p th:if="${#fields.hasErrors('publishDate')}" th:errors="*{publishDate}" class="text-danger">
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="category" class="form-label">
+                            Categoria
+                        </label>
+
+                        <select id="category" class="form-select" th:field="*{category}">
+
+                            <option value="">
+                                Seleziona una categoria
+                            </option>
+
+                            <option th:each="category : ${categories}" th:value="${category.id}"
+                                th:text="${category.name}">
+                            </option>
+                        </select>
+
+                        <p th:if="${#fields.hasErrors('category')}" th:errors="*{category}" class="text-danger">
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="image" class="form-label">
+                            Immagine
+                        </label>
+
+                        <input id="image" type="file" name="file" class="form-control">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Crea articolo
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{index :: footer}"></footer>
+    <script th:replace="~{index :: bootstrapScript}"></script>
+
+</body>
+
+</html>
